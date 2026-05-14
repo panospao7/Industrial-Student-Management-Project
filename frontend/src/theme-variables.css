@@ -1,0 +1,337 @@
+/* ========================================
+   Theme Variables - Light and Dark Mode Support
+   ======================================== */
+
+/* Light Theme (Default) */
+:root,
+[data-theme="light"] {
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-tertiary: #f3f4f6;
+  --color-bg-quaternary: #f8fafc;
+
+  /* Border Colors */
+  --color-border: #e5e7eb;
+  --color-border-light: #d1d5db;
+
+  /* Text Colors */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-text-dark: #1f2937;
+  --color-text-darker: #374151;
+
+  /* Accent & Brand Colors */
+  --color-accent: #f97316;
+  --color-accent-hover: #ea580c;
+  --color-accent-light: #fb923c;
+
+  /* Status Colors */
+  --color-success: #10b981;
+  --color-success-light: #34d399;
+  --color-success-bg: #f0fdf4;
+  --color-success-dark: #047857;
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-light: #fecaca;
+  --color-warning: #f59e0b;
+  --color-warning-light: #fbbf24;
+  --color-warning-bg: #fde68a;
+  --color-warning-border: #fcd34d;
+  --color-warning-text: #92400e;
+  --color-info: #3b82f6;
+  --color-info-dark: #2563eb;
+  --color-info-light: #dbeafe;
+  --color-primary: #3b82f6;
+  --color-accent-bg: #f3e8ff;
+  --color-accent-dark: #7c3aed;
+  --color-accent-border: #a78bfa;
+
+  /* Component-Specific Colors */
+  --color-card-bg: #ffffff;
+  --color-card-border: #e5e7eb;
+  --color-selected-row: #eff6ff;
+  --color-badge-text: #ffffff;
+  --color-header-bg: #1e293b;
+  --color-header-text: #ffffff;
+  --color-input-bg: #ffffff;
+  --color-input-border: #d1d5db;
+  --color-input-focus: #3b82f6;
+
+  /* Chart Palette (for multi-series charts) */
+  --color-chart-1: #3b82f6;
+  --color-chart-2: #f59e0b;
+  --color-chart-3: #10b981;
+  --color-chart-4: #8b5cf6;
+  --color-chart-5: #ec4899;
+  --color-chart-6: #6366f1;
+  --color-chart-7: #14b8a6;
+  --color-chart-8: #f97316;
+
+  /* Login Page */
+  --color-login-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  --color-login-card-bg: rgba(255, 255, 255, 0.05);
+  --color-login-card-border: rgba(255, 255, 255, 0.1);
+  --color-login-text: #ffffff;
+  --color-login-accent: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+
+  /* Skeleton Loading */
+  --color-skeleton-base: #f0f0f0;
+  --color-skeleton-shine: #e0e0e0;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Z-Index Scale */
+  --z-tooltip: 100;
+  --z-dropdown: 1000;
+  --z-modal-overlay: 1000;
+  --z-mobile-menu: 900;
+  --z-toast: 9999;
+  --z-loading-bar: 9999;
+
+  /* Opacity */
+  --opacity-disabled: 0.5;
+  --opacity-hover: 0.8;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  /* Background Colors */
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
+  --color-bg-quaternary: #1e293b;
+
+  /* Border Colors */
+  --color-border: #334155;
+  --color-border-light: #475569;
+
+  /* Text Colors */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-dark: #cbd5e1;
+  --color-text-darker: #e2e8f0;
+
+  /* Accent & Brand Colors (same as light — no inversions) */
+  --color-accent: #f97316;
+  --color-accent-hover: #ea580c;
+  --color-accent-light: #fb923c;
+
+  /* Status Colors */
+  --color-success: #10b981;
+  --color-success-light: #34d399;
+  --color-success-bg: #064e3b;
+  --color-success-dark: #047857;
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-danger-bg: #7f1d1d;
+  --color-danger-border: #991b1b;
+  --color-danger-light: #fecaca;
+  --color-warning: #f59e0b;
+  --color-warning-light: #fbbf24;
+  --color-warning-bg: #422006;
+  --color-warning-border: #854d0e;
+  --color-warning-text: #fde68a;
+  --color-info: #60a5fa;
+  --color-info-dark: #3b82f6;
+  --color-info-light: #1e3a8a;
+  --color-primary: #60a5fa;
+  --color-accent-bg: #3b0764;
+  --color-accent-dark: #a78bfa;
+  --color-accent-border: #c4b5fd;
+
+  /* Component-Specific Colors */
+  --color-card-bg: #1e293b;
+  --color-card-border: #334155;
+  --color-selected-row: #1e3a8a;
+  --color-badge-text: #ffffff;
+  --color-header-bg: #0f172a;
+  --color-header-text: #f1f5f9;
+  --color-input-bg: #1e293b;
+  --color-input-border: #475569;
+  --color-input-focus: #60a5fa;
+
+  /* Chart Palette (dark mode) */
+  --color-chart-1: #60a5fa;
+  --color-chart-2: #fbbf24;
+  --color-chart-3: #34d399;
+  --color-chart-4: #a78bfa;
+  --color-chart-5: #f472b6;
+  --color-chart-6: #818cf8;
+  --color-chart-7: #2dd4bf;
+  --color-chart-8: #fb923c;
+
+  /* Login Page */
+  --color-login-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  --color-login-card-bg: rgba(255, 255, 255, 0.05);
+  --color-login-card-border: rgba(255, 255, 255, 0.1);
+  --color-login-text: #f1f5f9;
+  --color-login-accent: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+
+  /* Skeleton Loading */
+  --color-skeleton-base: #334155;
+  --color-skeleton-shine: #475569;
+
+  /* Shadows (lighter for dark mode) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================
+   Font Size Scaling
+   ======================================== */
+
+:root {
+  --font-size-base: 16px;
+}
+
+[data-font-size="small"] {
+  --font-size-base: 14px;
+}
+
+[data-font-size="medium"] {
+  --font-size-base: 16px;
+}
+
+[data-font-size="large"] {
+  --font-size-base: 18px;
+}
+
+[data-font-size="x-large"] {
+  --font-size-base: 20px;
+}
+
+/* Apply base font size to html element */
+html {
+  font-size: var(--font-size-base);
+}
+
+/* ========================================
+   Accessibility - Reduced Motion
+   ======================================== */
+
+/* JS-toggled class (existing) */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* OS-level preference (new) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   Accessibility - High Contrast Mode
+   ======================================== */
+
+/* Light High Contrast */
+[data-theme="light"].high-contrast {
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f5;
+  --color-bg-tertiary: #e8e8e8;
+  --color-text-primary: #000000;
+  --color-text-secondary: #262626;
+  --color-border: #737373;
+  --color-accent: #d97706;
+  --color-accent-hover: #b45309;
+  --color-success-bg: #dcfce7;
+  --color-success-dark: #166534;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #fca5a5;
+  --color-danger-light: #fca5a5;
+  --color-warning-border: #d97706;
+  --color-info-light: #bfdbfe;
+  --color-accent-bg: #ede9fe;
+  --color-selected-row: #dbeafe;
+  --color-accent-border: #7c3aed;
+  --color-accent-dark: #6d28d9;
+}
+
+/* Dark High Contrast */
+[data-theme="dark"].high-contrast {
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #1a1a1a;
+  --color-bg-tertiary: #262626;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #e5e5e5;
+  --color-border: #737373;
+  --color-accent: #fb923c;
+  --color-accent-hover: #fdba74;
+  --color-success-bg: #14532d;
+  --color-success-dark: #86efac;
+  --color-danger-bg: #7f1d1d;
+  --color-danger-border: #991b1b;
+  --color-danger-light: #fca5a5;
+  --color-warning-border: #854d0e;
+  --color-info-light: #1e40af;
+  --color-accent-bg: #4c1d95;
+  --color-selected-row: #1e40af;
+  --color-accent-border: #a78bfa;
+  --color-accent-dark: #c4b5fd;
+}
+
+/* ========================================
+   Spacing Variables
+   ======================================== */
+
+:root {
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-page: 2rem;
+  --spacing-card: 1.5rem;
+  --spacing-section-gap: 1.5rem;
+}
+
+/* ========================================
+   Responsive Breakpoints & Overrides
+   Breakpoints:
+     Mobile:        max-width: 480px
+     Tablet:        max-width: 768px
+     Small Desktop: max-width: 1024px
+     Desktop:       min-width: 1025px
+   ======================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --spacing-page: 1.5rem;
+    --spacing-card: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-page: 1rem;
+    --spacing-card: 1rem;
+    --spacing-section-gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --spacing-page: 0.75rem;
+    --spacing-card: 0.75rem;
+    --spacing-section-gap: 0.75rem;
+  }
+}

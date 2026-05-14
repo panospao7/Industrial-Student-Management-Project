@@ -1,0 +1,21 @@
+includes:
+    - ./vendor/nunomaduro/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+
+    level: 5
+
+    treatPhpDocTypesAsCertain: false
+
+    ignoreErrors:
+        # PHPDoc covariance on $fillable/$casts is a known Larastan quirk
+        - '#PHPDoc type array of property .+::\$fillable is not covariant#'
+        - '#PHPDoc type array of property .+::\$casts is not covariant#'
+
+        # Eloquent pivot properties are dynamic and not statically typed
+        - '#Access to an undefined property .+::\$pivot#'
+
+        # Larastan performance suggestion (not a real error)
+        - '#Called .pluck. on Laravel collection, but could have been retrieved as a query#'

@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to create (e.g. v1.2.3). If empty, will attempt to derive from package.json or git tags.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Determine release version
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            echo "RELEASE_VERSION=${{ github.event.inputs.version }}" >> $GITHUB_ENV
+            echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          elif [ -f package.json ]; then
+            V=$(jq -r .version package.json)
+            echo "RELEASE_VERSION=v${V}" >> $GITHUB_ENV
+            echo "version=v${V}" >> $GITHUB_OUTPUT
+          else
+            T=$(git describe --tags --abbrev=0 2>/dev/null || true)
+            if [ -n "$T" ]; then
+              echo "RELEASE_VERSION=$T" >> $GITHUB_ENV
+              echo "version=$T" >> $GITHUB_OUTPUT
+            else
+              echo "RELEASE_VERSION=v0.0.0-dev.0" >> $GITHUB_ENV
+              echo "version=v0.0.0-dev.0" >> $GITHUB_OUTPUT
+            fi
+          fi
+
+      - name: Create tag if it doesn't exist
+        run: |
+          TAG="$RELEASE_VERSION"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists locally."
+          else
+            git tag "$TAG"
+          fi
+
+      - name: Create and push release branch and tags
+        run: |
+          # create a release branch and push it and tags back to origin.
+          BRANCH="release/${RELEASE_VERSION#v}"
+          git checkout -b "$BRANCH"
+          git push origin "$BRANCH"
+          git push origin --tags
+
+      - name: Output
+        run: |
+          echo "Created tag: $RELEASE_VERSION and pushed branch: $BRANCH"

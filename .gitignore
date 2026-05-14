@@ -1,0 +1,28 @@
+node_modules
+.chat
+
+# Test outputs and debug files
+*.txt
+*.json
+*.zip
+*.webm
+*.png
+
+# Playwright test results
+frontend/test-results/
+frontend/playwright-report/
+
+# Git recovery backup (remote SHA before force push)
+.git-remote-backup-sha
+
+# Backend debug/dev scripts
+backend/debug_db.php
+backend/add_student_robust.php
+backend/dump_intake_schema.php
+backend/check_counts.php
+backend/diag.php
+backend/fix_login_eligibility.php
+deadline_grep*.txt
+full_diff.txt
+git_status*.txt
+laravel_tail.txt
